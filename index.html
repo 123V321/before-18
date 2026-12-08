@@ -511,6 +511,160 @@
   }
   #toTop.on{opacity:1;pointer-events:auto;transform:none;}
 
+  /* ============ 宿舍手电筒 ============ */
+  .torch{
+    position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;
+    transition:opacity .55s ease;
+    background:
+      radial-gradient(circle 140px at var(--tx,50%) var(--ty,60%), rgba(255,238,196,.18), rgba(255,238,196,0) 72%),
+      radial-gradient(circle 160px at var(--tx,50%) var(--ty,60%), rgba(13,17,30,0) 0%, rgba(13,17,30,.1) 42%, rgba(13,17,30,.72) 76%, rgba(13,17,30,.9) 100%);
+  }
+  .chapter.night.torch-on::before{opacity:0;}
+  .chapter.night.torch-on .torch{opacity:1;}
+  .torch-line{
+    margin-top:30px;font-family:var(--serif);font-size:14.5px;line-height:2;
+    letter-spacing:.06em;color:var(--ink-soft);
+    opacity:0;transition:opacity .8s ease;
+  }
+  .chapter.night .torch-line{opacity:1;}
+  .torch-ui{
+    position:relative;z-index:7;width:100%;max-width:620px;margin:0 auto;
+    padding:0 26px;display:flex;align-items:center;gap:14px;
+    max-height:0;overflow:hidden;opacity:0;
+    transition:max-height .6s ease,opacity .8s ease,margin .6s ease;
+  }
+  .chapter.night .torch-ui{max-height:90px;opacity:1;margin-top:16px;}
+  .torch-btn{
+    background:none;border:1px solid rgba(228,214,184,.4);border-radius:99px;
+    color:#E4D6B8;font-family:var(--sans);font-size:10.5px;letter-spacing:.24em;
+    padding:9px 18px;cursor:pointer;flex:0 0 auto;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .3s,border-color .3s;
+  }
+  .torch-on .torch-btn{background:rgba(228,214,184,.14);border-color:rgba(228,214,184,.65);}
+  .torch-hint{font-family:var(--sans);font-size:9px;letter-spacing:.18em;line-height:1.9;
+    color:rgba(228,214,184,.42);}
+
+  /* ============ 课本 ============ */
+  .book-wrap{margin:32px 0 0;}
+  .book{
+    position:relative;display:flex;width:100%;max-width:300px;height:122px;
+    border:1px solid var(--line);background:#FBF7EE;padding:0;cursor:pointer;
+    box-shadow:0 12px 24px -16px rgba(50,47,41,.4);
+    perspective:600px;-webkit-tap-highlight-color:transparent;
+  }
+  .book::before{content:"";position:absolute;left:50%;top:7px;bottom:7px;width:1px;background:var(--line);}
+  .book-page{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 16px;text-align:left;}
+  .book-l i{font-style:normal;font-family:var(--serif);font-size:15px;letter-spacing:.2em;color:var(--ink-soft);}
+  .book-l em{font-style:normal;font-size:9px;letter-spacing:.22em;color:var(--ink-faint);margin-top:6px;}
+  .book-r{position:relative;transform-origin:left center;
+    transition:transform .26s ease,opacity .26s ease;}
+  .book-r.flip{transform:rotateY(-95deg);opacity:0;}
+  #bookText{font-family:var(--serif);font-size:15px;letter-spacing:.08em;
+    color:var(--ink-soft);line-height:1.7;}
+  .book-tip{margin-top:10px;font-size:10px;letter-spacing:.18em;color:var(--ink-faint);}
+
+  /* ============ 打火机 ============ */
+  .lighter-wrap{margin:30px 0 0;display:flex;align-items:center;gap:18px;}
+  .lighter{
+    position:relative;width:34px;height:58px;flex:0 0 auto;
+    border:0;background:none;padding:0;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .lt-body{
+    position:absolute;left:4px;right:4px;bottom:0;height:40px;border-radius:4px;
+    background:linear-gradient(160deg,#CFCABD,#948E81 58%,#6A655B);
+    border:1px solid rgba(50,47,41,.4);
+    box-shadow:0 8px 14px -8px rgba(50,47,41,.55);
+  }
+  .lt-body::after{content:"";position:absolute;left:6px;right:6px;top:8px;height:1px;
+    background:rgba(255,255,255,.4);}
+  .lt-wheel{
+    position:absolute;left:50%;top:8px;width:16px;height:12px;margin-left:-8px;z-index:2;
+    border-radius:3px;border:1px solid rgba(50,47,41,.45);
+    background:repeating-linear-gradient(90deg,#DED8C8 0 2px,#9E9789 2px 3px);
+  }
+  .lt-flame{
+    position:absolute;left:50%;bottom:48px;width:16px;height:26px;margin-left:-8px;
+    border-radius:50% 50% 45% 45%/62% 62% 38% 38%;
+    background:radial-gradient(ellipse at 50% 78%,#FFF7DC 0 16%,#FFD37A 38%,#F0913F 68%,rgba(240,120,50,0) 100%);
+    opacity:0;transform:scale(.2);transform-origin:50% 100%;
+    transition:opacity .15s,transform .15s;filter:blur(.2px);
+  }
+  .lighter.lit .lt-flame{opacity:1;transform:scale(1);animation:flick .26s ease-in-out infinite alternate;}
+  @keyframes flick{from{transform:scale(1) translateX(-.5px)}to{transform:scale(1.08,.94) translateX(1px)}}
+  .lighter-tip{font-size:12px;letter-spacing:.12em;line-height:1.9;color:var(--ink-faint);}
+  .lighter-tip b{display:block;font-family:var(--serif);font-weight:400;font-size:14.5px;
+    color:var(--ink-soft);letter-spacing:.1em;margin-bottom:2px;}
+
+  /* ============ 点歌台 ============ */
+  .juke{margin:34px 0 0;border:1px solid var(--line);background:rgba(255,255,255,.35);
+    padding:16px 16px 14px;}
+  .juke-head{display:flex;align-items:baseline;gap:12px;
+    font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:var(--ink);}
+  .juke-head small{font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;color:var(--ink-faint);}
+  .juke-list{display:flex;gap:8px;margin-top:12px;}
+  .song{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+    background:none;border:1px solid var(--line);padding:10px 4px;cursor:pointer;
+    font-family:var(--sans);font-size:11.5px;letter-spacing:.08em;color:var(--ink-soft);
+    transition:background .3s,border-color .3s,color .3s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .song i{font-style:normal;font-size:8.5px;letter-spacing:.1em;color:var(--ink-faint);}
+  .song.on{border-color:var(--ochre);color:var(--ochre);background:rgba(176,123,79,.06);}
+  .song.on i{color:var(--ochre);}
+  .juke-note{margin-top:12px;font-size:11.5px;letter-spacing:.1em;line-height:1.9;
+    color:var(--ink-faint);min-height:3.4em;}
+
+  /* ============ 流星 ============ */
+  .meteor{
+    position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;
+    box-shadow:0 0 8px 3px rgba(255,255,255,.9);pointer-events:none;z-index:2;
+    animation:meteorFall 1s ease-in forwards;
+  }
+  .meteor::after{
+    content:"";position:absolute;left:1px;top:50%;width:110px;height:1px;
+    transform-origin:left center;transform:translateY(-50%) rotate(-31deg);
+    background:linear-gradient(to right,rgba(255,255,255,.9),rgba(255,255,255,0));
+  }
+  @keyframes meteorFall{
+    0%{opacity:0;transform:translate(0,0)}
+    12%{opacity:1}
+    100%{opacity:0;transform:translate(-170px,100px)}
+  }
+  .meteor-note{
+    max-width:620px;margin:0 auto;padding:14px 26px 0;text-align:center;
+    font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink-soft);
+    opacity:0;transform:translateY(8px);
+    transition:opacity 1s ease,transform 1s ease;
+  }
+  .meteor-note.on{opacity:1;transform:none;}
+
+  /* ============ 盖章 ============ */
+  .stamp-wrap{position:relative;margin-top:26px;height:128px;display:flex;align-items:flex-end;justify-content:center;}
+  .stamp-btn{
+    background:none;border:1px dashed rgba(176,86,63,.55);
+    color:rgba(176,86,63,.9);
+    font-family:var(--sans);font-size:10.5px;letter-spacing:.26em;
+    padding:9px 18px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .3s,border-color .3s;
+  }
+  .stamp-btn:active{background:rgba(176,86,63,.07);}
+  .stamp{
+    position:absolute;left:50%;top:0;width:88px;height:88px;margin-left:-44px;
+    border:2px solid rgba(176,86,63,.9);border-radius:5px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:var(--serif);font-size:15px;line-height:1.35;letter-spacing:.14em;
+    color:rgba(176,86,63,.92);
+    opacity:0;transform:rotate(-9deg) scale(1.7);pointer-events:none;
+    mix-blend-mode:multiply;
+    transition:opacity .3s ease,transform .45s cubic-bezier(.2,1.5,.4,1);
+  }
+  .stamp::before{content:"";position:absolute;inset:4px;border:1px solid rgba(176,86,63,.55);border-radius:2px;}
+  .stamp-wrap.stamped .stamp{opacity:.9;transform:rotate(-9deg) scale(1);}
+
   /* ============ 图片放大 ============ */
   .lb{
     position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
@@ -705,10 +859,16 @@
       </div>
     </div>
 
+    <p class="torch-line">有人在上铺小声说：把光挪开。</p>
   </div>
+  <div class="torch" id="torch" aria-hidden="true"></div>
   <div class="after-dark" id="whisper" role="button" tabindex="0" aria-label="点一下，听下一句">
     <span class="whisper-line" id="whisperText">灯灭了。接下来的话，是我们摸黑说的。</span>
     <span class="whisper-hint">点一下，还有</span>
+  </div>
+  <div class="torch-ui">
+    <button class="torch-btn" id="torchBtn" type="button" aria-pressed="false">开手电</button>
+    <span class="torch-hint" id="torchHint">熄灯以后，才用得上</span>
   </div>
 </section>
 
@@ -776,6 +936,14 @@
       </picture>
     </figure>
 
+    <div class="book-wrap reveal">
+      <button class="book" id="bookBtn" type="button" aria-label="翻一页课本">
+        <span class="book-page book-l"><i>语文</i><em>第三册</em></span>
+        <span class="book-page book-r" id="bookPage"><span id="bookText">一个字没看</span></span>
+      </button>
+      <p class="book-tip" id="bookTip">摊开的那一页。点一下，翻过去。</p>
+    </div>
+
     <div class="cast reveal" style="margin-top:34px;">
       <figure>
         <img src="assets/p2_cut.webp" alt="" loading="lazy">
@@ -795,6 +963,13 @@
       <p>厕所。</p>
       <p>那是个不用说第二个字的词。</p>
       <p class="ink">我们跟着他出去，走廊里全是下课的人。</p>
+    </div>
+
+    <div class="lighter-wrap reveal">
+      <button class="lighter" id="lighterBtn" type="button" aria-label="打一下打火机">
+        <span class="lt-wheel"></span><span class="lt-body"></span><span class="lt-flame" aria-hidden="true"></span>
+      </button>
+      <p class="lighter-tip" id="lighterTip"><b>走廊尽头</b>有人摸出打火机。</p>
     </div>
 
     <div class="memo reveal">
@@ -836,6 +1011,16 @@
         <img src="assets/me_cut.webp" alt="" loading="lazy">
         <figcaption>我</figcaption>
       </figure>
+    </div>
+
+    <div class="juke reveal">
+      <p class="juke-head">点歌台<small>三首，都会唱</small></p>
+      <div class="juke-list">
+        <button class="song" type="button" data-i="0"><i>01</i>晚风</button>
+        <button class="song" type="button" data-i="1"><i>02</i>校门口</button>
+        <button class="song" type="button" data-i="2"><i>03</i>三缺一</button>
+      </div>
+      <p class="juke-note" id="jukeNote">谁先点，谁先唱。</p>
     </div>
 
     <div class="mic-wrap reveal">
@@ -929,8 +1114,10 @@
     <button class="star" style="left:84%;top:40%" data-i="3" aria-label="一颗星"></button>
     <button class="star" style="left:27%;top:62%" data-i="4" aria-label="一颗星"></button>
     <button class="star" style="left:55%;top:55%" data-i="5" aria-label="一颗星"></button>
-    <span class="hint" id="starHint">点一颗星</span>
+    <span class="hint" id="starHint">点星星，或划一下夜空</span>
   </div>
+
+  <p class="meteor-note" id="meteorNote">划过三颗流星。我许了愿，没说出口。</p>
 
   <p class="starnote" id="starNote">六颗都亮过了。他们还在。</p>
 
@@ -978,6 +1165,11 @@
     <div class="sign reveal">
       十八岁之前<br>
       二〇二六年 · 冬
+    </div>
+
+    <div class="stamp-wrap reveal">
+      <button class="stamp-btn" id="stampBtn" type="button">盖个章</button>
+      <span class="stamp" aria-hidden="true">十八岁<br>之前</span>
     </div>
 
     <div class="take reveal">
@@ -1604,6 +1796,165 @@
       }
     });
     updTop();
+  }
+})();
+</script>
+
+<script>
+(function(){
+  function $(s,c){ return (c||document).querySelector(s); }
+  function $$(s,c){ return [].slice.call((c||document).querySelectorAll(s)); }
+
+  /* ---------- 宿舍：手电筒 ---------- */
+  var ch1 = document.getElementById('ch1'),
+      torchBtn = document.getElementById('torchBtn'),
+      torchHint = document.getElementById('torchHint');
+  function setTorch(on){
+    if (!ch1) return;
+    ch1.classList.toggle('torch-on', on);
+    if (torchBtn){
+      torchBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      torchBtn.textContent = on ? '关手电' : '开手电';
+    }
+    if (torchHint) torchHint.textContent = on ? '手指在黑暗里划，光会跟着走' : '熄灯以后，才用得上';
+  }
+  function moveTorchTo(clientX, clientY){
+    if (!ch1) return;
+    var r = ch1.getBoundingClientRect();
+    var x = Math.max(30, Math.min(r.width - 30, clientX - r.left));
+    var y = Math.max(30, Math.min(r.height - 30, clientY - r.top));
+    ch1.style.setProperty('--tx', x.toFixed(0) + 'px');
+    ch1.style.setProperty('--ty', y.toFixed(0) + 'px');
+  }
+  if (ch1 && torchBtn){
+    torchBtn.addEventListener('click', function(){
+      var on = !ch1.classList.contains('torch-on');
+      if (on) moveTorchTo(window.innerWidth / 2, window.innerHeight / 2);
+      setTorch(on);
+    });
+    function onMove(e){
+      if (!ch1.classList.contains('torch-on')) return;
+      var t = e.touches ? e.touches[0] : e;
+      if (!t) return;
+      moveTorchTo(t.clientX, t.clientY);
+    }
+    ch1.addEventListener('pointermove', onMove, {passive:true});
+    ch1.addEventListener('touchmove', onMove, {passive:true});
+    var cordBtn = document.getElementById('lampCord');
+    if (cordBtn){
+      cordBtn.addEventListener('click', function(){
+        setTimeout(function(){
+          if (!ch1.classList.contains('night')) setTorch(false);
+        }, 0);
+      });
+    }
+  }
+
+  /* ---------- 教室：翻课本 ---------- */
+  var bookBtn = $('#bookBtn'), bookPage = $('#bookPage'),
+      bookText = $('#bookText'), bookTip = $('#bookTip');
+  var bookLines = [
+    '一个字没看',
+    '此题不考',
+    '下课去小卖部',
+    '画了个小人，站在门口'
+  ];
+  var bookIdx = 0, bookBusy = false;
+  if (bookBtn){
+    bookBtn.addEventListener('click', function(){
+      if (bookBusy) return;
+      bookBusy = true;
+      bookIdx = (bookIdx + 1) % bookLines.length;
+      if (bookPage) bookPage.classList.add('flip');
+      setTimeout(function(){
+        if (bookText) bookText.textContent = bookLines[bookIdx];
+        if (bookPage) bookPage.classList.remove('flip');
+        if (bookTip) bookTip.textContent = bookIdx === 0 ? '翻回第一页。还是一个字没看。' : '又翻过去一页。';
+        bookBusy = false;
+      }, 260);
+    });
+  }
+
+  /* ---------- 走廊：打火机 ---------- */
+  var lighterBtn = $('#lighterBtn'), lighterTip = $('#lighterTip'), lighterTimer = null;
+  if (lighterBtn){
+    lighterBtn.addEventListener('click', function(){
+      lighterBtn.classList.add('lit');
+      if (lighterTip) lighterTip.innerHTML = '<b>咔哒。</b>火苗抖了一下，走廊尽头亮了一小块。';
+      if (lighterTimer) clearTimeout(lighterTimer);
+      lighterTimer = setTimeout(function(){ lighterBtn.classList.remove('lit'); }, 2800);
+    });
+  }
+
+  /* ---------- 夏天：点歌台 ---------- */
+  var songBtns = $$('.song'), jukeNote = $('#jukeNote');
+  var jctx = null;
+  var songData = [
+    ['《晚风》—— 唱到第二遍，跑调的人自己先笑了。', [587.33, 523.25, 493.88, 440]],
+    ['《校门口》—— 谁也没记住词，就跟着伴奏哼。', [523.25, 659.25, 783.99, 659.25]],
+    ['《三缺一》—— 最后这首，谁也没唱完。', [440, 415.30, 392, 440]]
+  ];
+  function playNotes(freqs){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try { jctx = jctx || new AC(); } catch(e){ jctx = null; }
+    if (!jctx) return;
+    if (jctx.state === 'suspended' && jctx.resume) jctx.resume();
+    var t0 = jctx.currentTime + 0.04;
+    freqs.forEach(function(f, i){
+      var at = t0 + i * 0.2;
+      var o = jctx.createOscillator(), g = jctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(f, at);
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(0.07, at + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + 0.34);
+      o.connect(g); g.connect(jctx.destination);
+      o.start(at); o.stop(at + 0.4);
+    });
+  }
+  songBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var i = +b.getAttribute('data-i') || 0;
+      songBtns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      if (jukeNote) jukeNote.textContent = songData[i][0];
+      playNotes(songData[i][1]);
+    });
+  });
+
+  /* ---------- 星空：流星 ---------- */
+  var starmapEl = document.getElementById('starmap'),
+      meteorNote = document.getElementById('meteorNote');
+  var meteorCount = 0;
+  if (starmapEl){
+    starmapEl.addEventListener('click', function(e){
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('star')) return;
+      if (t && t.closest && t.closest('.star')) return;
+      var r = starmapEl.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      if (!x && !y) return;
+      var m = document.createElement('span');
+      m.className = 'meteor';
+      m.style.left = x.toFixed(0) + 'px';
+      m.style.top = y.toFixed(0) + 'px';
+      starmapEl.appendChild(m);
+      setTimeout(function(){ if (m.parentNode) m.parentNode.removeChild(m); }, 1100);
+      meteorCount++;
+      if (meteorCount === 3 && meteorNote) meteorNote.classList.add('on');
+    });
+  }
+
+  /* ---------- 结尾：盖章 ---------- */
+  var stampWrap = $('.stamp-wrap'), stampBtn = $('#stampBtn');
+  if (stampWrap && stampBtn){
+    stampBtn.addEventListener('click', function(){
+      stampWrap.classList.remove('stamped');
+      void stampWrap.offsetWidth;
+      stampWrap.classList.add('stamped');
+      stampBtn.textContent = '再盖一个';
+    });
   }
 })();
 </script>
