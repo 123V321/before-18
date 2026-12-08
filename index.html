@@ -229,7 +229,7 @@
   @keyframes tw{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
   @keyframes ping{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:.7;transform:scale(1)}}
   .starmap .hint{
-    position:absolute;left:50%;bottom:16px;transform:translateX(-50%);
+    position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);
     font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.55);white-space:nowrap;
   }
   .starmap .veil{position:absolute;inset:0;pointer-events:none;
@@ -315,6 +315,148 @@
     transition:opacity 1.05s cubic-bezier(.2,.7,.2,1),transform 1.05s cubic-bezier(.2,.7,.2,1);}
   html.js .reveal.in{opacity:1;transform:none;}
 
+  /* ============ 场景图 ============ */
+  .scene{margin:34px -26px 0;position:relative;}
+  .scene img{width:100%;height:auto;cursor:zoom-in;filter:saturate(.96);
+    box-shadow:0 16px 36px -20px rgba(50,47,41,.4);}
+  .cast img,.solo img,.group img{cursor:zoom-in;}
+
+  /* ============ 灯绳 ============ */
+  .chapter{position:relative;}
+  .chapter > .wrap{position:relative;z-index:1;}
+  .chapter::before{
+    content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+    background:rgba(13,17,30,.9);opacity:0;transition:opacity 1.05s ease;
+  }
+  .chapter.night::before{opacity:1;}
+  .lamp-cord{
+    position:absolute;right:8px;top:2px;z-index:8;width:56px;height:150px;
+    border:0;background:none;padding:0;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .lamp-cord .cord{
+    position:absolute;left:50%;top:0;width:1px;height:82px;
+    background:linear-gradient(to bottom,rgba(50,47,41,0),var(--ink-faint));
+  }
+  .lamp-cord .pull{
+    position:absolute;left:50%;top:78px;width:16px;height:26px;margin-left:-8px;
+    border:1px solid var(--ink-faint);border-radius:50%;
+    background:var(--paper);
+    transition:transform .35s cubic-bezier(.3,.7,.3,1),background .5s,border-color .5s;
+  }
+  .lamp-cord:active .pull{transform:translateY(8px);}
+  .lamp-cord::after{
+    content:"拉一下";position:absolute;right:2px;top:112px;
+    font-size:9px;letter-spacing:.16em;color:var(--ink-faint);white-space:nowrap;
+    transition:color .5s;
+  }
+  .chapter.night .lamp-cord::after{content:"再拉一下";color:rgba(237,231,218,.42);}
+  .chapter.night .lamp-cord .pull{background:#252B3D;border-color:rgba(237,231,218,.45);}
+  .chapter.night .lamp-cord .cord{background:linear-gradient(to bottom,rgba(237,231,218,0),rgba(237,231,218,.5));}
+  .after-dark{
+    position:relative;z-index:6;
+    width:100%;max-width:620px;margin:0 auto;padding:0 26px;
+    max-height:0;overflow:hidden;opacity:0;transform:translateY(8px);
+    font-family:var(--serif);font-size:14.5px;line-height:2;letter-spacing:.07em;
+    color:#E4D6B8;text-shadow:0 0 18px rgba(228,214,184,.35);
+    transition:max-height .9s ease,opacity 1.1s ease,transform 1.1s ease,margin .9s ease;
+  }
+  .chapter.night .after-dark{max-height:80px;opacity:1;transform:none;margin-top:24px;}
+
+  /* ============ 图片放大 ============ */
+  .lb{
+    position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+    padding:18px;background:rgba(17,15,21,.94);
+    opacity:0;pointer-events:none;transition:opacity .35s ease;
+  }
+  .lb.on{opacity:1;pointer-events:auto;}
+  .lb img{max-width:100%;max-height:74vh;width:auto;height:auto;
+    filter:drop-shadow(0 22px 44px rgba(0,0,0,.45));
+    transform:scale(.965);transition:transform .35s cubic-bezier(.2,.7,.2,1);}
+  .lb.on img{transform:none;}
+  .lb .cap{
+    position:absolute;left:26px;right:26px;bottom:calc(22px + env(safe-area-inset-bottom));
+    text-align:center;font-size:11px;letter-spacing:.22em;line-height:2;
+    color:rgba(255,255,255,.62);
+  }
+  .lb .cap b{display:block;font-family:var(--serif);font-weight:400;font-size:14px;
+    letter-spacing:.14em;color:rgba(255,255,255,.9);margin-bottom:4px;}
+
+  /* ============ 自动播放 ============ */
+  .playline{margin-top:14px;}
+  .playline button{
+    background:none;border:0;padding:0;cursor:pointer;
+    font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--ochre);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .playline button::after{content:" →";}
+  #stopBar{
+    position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));
+    transform:translate(-50%,16px);z-index:950;
+    background:rgba(50,47,41,.92);color:var(--paper);border:0;border-radius:99px;
+    padding:11px 22px;cursor:pointer;
+    font-family:var(--sans);font-size:11px;letter-spacing:.22em;
+    opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;
+  }
+  #stopBar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+
+  /* ============ 星空连线 ============ */
+  .const{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+  .const polyline{fill:none;stroke:rgba(255,255,255,.42);stroke-width:1;
+    stroke-dasharray:3 5;stroke-linecap:round;}
+  .starmap .star{z-index:2;}
+  .star.lit::before{
+    animation:none;opacity:1;transform:scale(1.15);
+    box-shadow:0 0 10px 3px rgba(255,255,255,.95),0 0 30px 12px rgba(214,200,255,.6);
+  }
+  .star.lit::after{animation:none;opacity:.9;transform:scale(1);}
+  .starnote{
+    max-width:620px;margin:0 auto;padding:18px 26px 0;text-align:center;
+    font-family:var(--serif);font-size:13.5px;letter-spacing:.22em;color:var(--ink-soft);
+    opacity:0;transform:translateY(8px);
+    transition:opacity 1.2s ease,transform 1.2s ease;
+  }
+  .starnote.on{opacity:1;transform:none;}
+
+  /* ============ 章节圆点 ============ */
+  #dots{
+    position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:700;
+    display:flex;flex-direction:column;align-items:center;gap:11px;
+  }
+  #dots button{
+    width:18px;height:18px;padding:0;border:0;background:none;cursor:pointer;position:relative;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #dots button i{
+    position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;
+    border-radius:50%;border:1px solid rgba(50,47,41,.34);background:transparent;
+    transition:background .3s,border-color .3s,transform .3s;
+  }
+  #dots button.on i{background:var(--ochre);border-color:var(--ochre);transform:scale(1.3);}
+
+  /* ============ 带走这一页 ============ */
+  .take{margin-top:46px;text-align:center;}
+  .take button{
+    background:none;border:1px solid var(--ink-faint);color:var(--ink);
+    font-family:var(--sans);font-size:11.5px;letter-spacing:.26em;
+    padding:14px 28px;cursor:pointer;
+    transition:background .3s,color .3s,border-color .3s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .take button:active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .take p{margin-top:12px;font-size:9.5px;letter-spacing:.2em;color:var(--ink-faint);}
+  .poster{
+    position:fixed;inset:0;z-index:1100;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:22px;
+    background:rgba(17,15,21,.95);
+    opacity:0;pointer-events:none;transition:opacity .35s ease;
+  }
+  .poster.on{opacity:1;pointer-events:auto;}
+  .poster img{max-width:100%;max-height:78vh;
+    box-shadow:0 26px 60px rgba(0,0,0,.5);}
+  .poster .tip{margin-top:16px;font-size:10px;letter-spacing:.2em;
+    color:rgba(255,255,255,.55);text-align:center;line-height:2;}
+
   /* 桌面：把页面收成一册书 */
   @media (min-width:760px){
     html{background:#E3DCCB;}
@@ -324,11 +466,14 @@
     #prog{left:50%;transform:translateX(-50%);max-width:620px;}
     .hero{height:78vh;min-height:600px;}
     .drawer{padding-left:0;padding-right:0;}
+    #dots{right:calc(50% - 340px);}
   }
 
   @media (max-width:400px){
     .wrap,.hero-inner{padding-left:22px;padding-right:22px;}
     .cast{margin-left:-22px;margin-right:-22px;}
+    .scene{margin-left:-22px;margin-right:-22px;}
+    .starnote{padding-left:22px;padding-right:22px;}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important;}
@@ -357,12 +502,16 @@
     <p class="reveal">我一直想给十八岁之前留点什么。</p>
     <p class="reveal">不是流水账，也不是纪念册。是几个人，几件事，几个说不清楚的下午。</p>
     <p class="reveal">它们散在记忆里很久了。我想把它们重新摆到一起。</p>
-    <p class="dim reveal">建议戴上耳机，慢慢往下滑。</p>
+    <p class="dim reveal">慢慢往下滑。这页里有些地方，可以点。</p>
+    <p class="playline reveal"><button id="autoPlay" type="button">让它自己走一遍</button></p>
   </div>
 </section>
 
 <!-- ================= 一 · 宿舍 ================= -->
-<section class="chapter">
+<section class="chapter" id="ch1">
+  <button class="lamp-cord" id="lampCord" aria-pressed="false" aria-label="拉一下灯绳，熄灯">
+    <span class="cord"></span><span class="pull"></span>
+  </button>
   <div class="wrap">
     <div class="ch-label reveal">01 &nbsp;初中 · 宿舍</div>
     <h2 class="ch-title reveal">熄灯以后</h2>
@@ -375,7 +524,7 @@
 
     <div class="cast reveal" id="cast1">
       <figure>
-        <img src="assets/p6_cut.webp" alt="" loading="lazy">
+        <img src="assets/me_cut.webp" alt="" loading="lazy">
         <figcaption>我</figcaption>
       </figure>
       <figure>
@@ -406,7 +555,9 @@
         <p>第一遍，没人说话。第二遍，三个人同时开口。第三遍，老师不问了，只是看了我们很久。</p>
       </div>
     </div>
+
   </div>
+  <p class="after-dark">灯灭了。接下来的话，是我们摸黑说的。</p>
 </section>
 
 <div class="wrap"><div class="rule reveal"></div></div>
@@ -440,7 +591,7 @@
 <div class="wrap"><div class="rule reveal"></div></div>
 
 <!-- ================= 二 · 教室 ================= -->
-<section class="chapter">
+<section class="chapter" id="ch2">
   <div class="wrap">
     <div class="ch-label reveal">02 &nbsp;高中 · 教室</div>
     <h2 class="ch-title reveal">上午第三节课</h2>
@@ -451,6 +602,13 @@
       <p>同桌先醒，用笔帽敲我的胳膊。</p>
       <p>我还没坐直，他已经站在门口了，朝我们俩扬了扬下巴。</p>
     </div>
+
+    <figure class="scene reveal">
+      <picture>
+        <source srcset="assets/class_web.webp" type="image/webp">
+        <img src="assets/class_web.jpg" alt="午后的教室" loading="lazy" decoding="async">
+      </picture>
+    </figure>
 
     <div class="cast reveal" style="margin-top:34px;">
       <figure>
@@ -487,7 +645,7 @@
 <div class="wrap"><div class="rule reveal"></div></div>
 
 <!-- ================= 三 · 夏天 ================= -->
-<section class="chapter">
+<section class="chapter" id="ch3">
   <div class="wrap">
     <div class="ch-label reveal">03 &nbsp;高考之后</div>
     <h2 class="ch-title reveal">那个夏天</h2>
@@ -509,14 +667,21 @@
         <figcaption>他</figcaption>
       </figure>
       <figure>
-        <img src="assets/p6_cut.webp" alt="" loading="lazy">
-        <figcaption>他</figcaption>
+        <img src="assets/me_cut.webp" alt="" loading="lazy">
+        <figcaption>我</figcaption>
       </figure>
     </div>
 
     <div class="ch-body reveal" style="margin-top:44px;">
-      <p>散场的时候，天已经很黑了。晚风吹着脸，我们骑着小电驴回到初中校园门口，只为打一场更好的麻将。</p>
+      <p>散场的时候，天已经很黑了，晚风吹着脸，骑着小电车来到我们初中校园门口，只为更好的打麻将</p>
     </div>
+
+    <figure class="scene reveal">
+      <picture>
+        <source srcset="assets/gate_web.webp" type="image/webp">
+        <img src="assets/gate_web.jpg" alt="夜里的校门口" loading="lazy" decoding="async">
+      </picture>
+    </figure>
 
     <div class="memo reveal">
       <button class="memo-btn" aria-expanded="false">
@@ -532,7 +697,7 @@
 <div class="wrap"><div class="rule reveal"></div></div>
 
 <!-- ================= 四 · 合影 ================= -->
-<section class="chapter">
+<section class="chapter" id="ch4">
   <div class="wrap">
     <div class="ch-label reveal">04 &nbsp;后来</div>
     <h2 class="ch-title reveal">我们</h2>
@@ -557,7 +722,7 @@
 </section>
 
 <!-- ================= 星空 ================= -->
-<section class="stars-sec">
+<section class="stars-sec" id="ch5">
   <div class="wrap">
     <div class="ch-label reveal stars-head">05 &nbsp;散场之后</div>
     <div class="ch-body reveal" style="margin-bottom:30px;">
@@ -566,17 +731,22 @@
     </div>
   </div>
 
-  <div class="starmap reveal">
+  <div class="starmap reveal" id="starmap">
     <img src="assets/night_v.jpg" alt="星空" loading="lazy">
     <div class="veil"></div>
+    <svg class="const" id="constSvg" aria-hidden="true">
+      <polyline id="constLine" points=""></polyline>
+    </svg>
     <button class="star" style="left:14%;top:46%" data-i="0" aria-label="一颗星"></button>
     <button class="star" style="left:41%;top:26%" data-i="1" aria-label="一颗星"></button>
     <button class="star" style="left:63%;top:16%" data-i="2" aria-label="一颗星"></button>
     <button class="star" style="left:84%;top:40%" data-i="3" aria-label="一颗星"></button>
     <button class="star" style="left:27%;top:62%" data-i="4" aria-label="一颗星"></button>
     <button class="star" style="left:55%;top:55%" data-i="5" aria-label="一颗星"></button>
-    <span class="hint">点一颗星</span>
+    <span class="hint" id="starHint">点一颗星</span>
   </div>
+
+  <p class="starnote" id="starNote">六颗都亮过了。他们还在。</p>
 
   <div class="wrap">
     <div class="ch-body reveal" style="margin-top:34px;">
@@ -623,6 +793,11 @@
       十八岁之前<br>
       二〇二六年 · 冬
     </div>
+
+    <div class="take reveal">
+      <button id="makePoster" type="button">把这一页带走</button>
+      <p>生成一张图 · 可长按保存</p>
+    </div>
   </div>
 </section>
 
@@ -630,6 +805,18 @@
   <div class="l"></div>
   <p>写给十八岁之前的我们<br>本页面由天禧 AI 协助制作</p>
 </footer>
+
+<button id="stopBar" type="button">停一下</button>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<div class="poster" id="poster" aria-hidden="true">
+  <img id="posterImg" alt="十八岁之前 · 一张图">
+  <div class="tip">长按图片保存 · 点空白处关掉</div>
+</div>
 
 <script>
 (function(){
@@ -788,6 +975,310 @@
   /* ---------- 避免图片拖拽 ---------- */
   document.querySelectorAll('img').forEach(function(im){
     im.addEventListener('dragstart', function(e){ e.preventDefault(); });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  function $(s,c){ return (c||document).querySelector(s); }
+  function $$(s,c){ return [].slice.call((c||document).querySelectorAll(s)); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  /* ---------- 第一章：拉灯绳 ---------- */
+  var ch1 = $('#ch1'), cord = $('#lampCord');
+  if (cord && ch1){
+    cord.addEventListener('click', function(){
+      var on = ch1.classList.toggle('night');
+      cord.setAttribute('aria-pressed', on ? 'true' : 'false');
+      cord.setAttribute('aria-label', on ? '再拉一下，开灯' : '拉一下灯绳，熄灯');
+    });
+  }
+
+  /* ---------- 图片放大 ---------- */
+  var lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
+  function closeLb(){
+    if (!lb) return;
+    lb.classList.remove('on');
+    lb.setAttribute('aria-hidden','true');
+    document.documentElement.style.overflow = '';
+  }
+  if (lb){
+    $$('.cast img,.solo img,.group img,.scene img').forEach(function(im){
+      im.addEventListener('click', function(){
+        var node = im.parentNode, cap = '';
+        while (node && node !== document && node.tagName !== 'FIGURE'){ node = node.parentNode; }
+        if (node && node.tagName === 'FIGURE'){
+          var fc = node.querySelector('figcaption');
+          if (fc) cap = fc.textContent.trim();
+        }
+        if (!cap) cap = im.getAttribute('alt') || '';
+        lbImg.src = im.currentSrc || im.src;
+        lbCap.innerHTML = cap ? '<b>' + esc(cap) + '</b>' : '';
+        lb.classList.add('on');
+        lb.setAttribute('aria-hidden','false');
+        document.documentElement.style.overflow = 'hidden';
+      });
+    });
+    lb.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closeLb();
+    });
+  }
+
+  /* ---------- 星空：连线与全亮 ---------- */
+  var starmap = $('#starmap'), constLine = $('#constLine'),
+      starNote = $('#starNote'), starHint = $('#starHint');
+  var litStars = [];
+  function drawConst(){
+    if (!constLine) return;
+    constLine.setAttribute('points', litStars.map(function(el){
+      return el.offsetLeft + ',' + el.offsetTop;
+    }).join(' '));
+  }
+  $$('.star').forEach(function(s){
+    s.addEventListener('click', function(){
+      if (litStars.indexOf(s) < 0){
+        litStars.push(s);
+        s.classList.add('lit');
+        drawConst();
+      }
+      if (litStars.length === 6 && starmap && !starmap.classList.contains('all')){
+        starmap.classList.add('all');
+        if (starNote) starNote.classList.add('on');
+        if (starHint) starHint.textContent = '都亮了';
+      }
+    });
+  });
+  window.addEventListener('resize', drawConst);
+  window.addEventListener('load', drawConst);
+
+  /* ---------- 让它自己走一遍 ---------- */
+  var playBtn = $('#autoPlay'), stopBar = $('#stopBar');
+  var playing = false, rafId = null, lastTs = 0, startedAt = 0;
+
+  function stopPlay(){
+    playing = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+    if (stopBar) stopBar.classList.remove('on');
+    document.removeEventListener('wheel', onUser);
+    document.removeEventListener('touchstart', onUser);
+    document.removeEventListener('keydown', onUser);
+  }
+  function onUser(){
+    if (Date.now() - startedAt < 600) return;
+    stopPlay();
+  }
+  function frame(ts){
+    if (!playing) return;
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min(64, ts - lastTs);
+    lastTs = ts;
+    window.scrollBy(0, dt * 0.105);
+    var root = document.documentElement;
+    if (window.innerHeight + (window.pageYOffset || root.scrollTop) >= root.scrollHeight - 4){
+      stopPlay();
+      return;
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+  function startPlay(){
+    if (playing) return;
+    playing = true; lastTs = 0; startedAt = Date.now();
+    if (stopBar) stopBar.classList.add('on');
+    rafId = requestAnimationFrame(frame);
+    document.addEventListener('wheel', onUser, {passive:true});
+    document.addEventListener('touchstart', onUser, {passive:true});
+    document.addEventListener('keydown', onUser);
+  }
+  if (playBtn) playBtn.addEventListener('click', startPlay);
+  if (stopBar) stopBar.addEventListener('click', stopPlay);
+
+  /* ---------- 章节圆点 ---------- */
+  var secList = [
+    ['top', '序'],
+    ['ch1', '01 · 宿舍'],
+    ['ch2', '02 · 教室'],
+    ['ch3', '03 · 夏天'],
+    ['ch4', '04 · 我们'],
+    ['ch5', '05 · 散场']
+  ];
+  var dotEls = [], dotBtns = [];
+  if (document.body){
+    var nav = document.createElement('nav');
+    nav.id = 'dots';
+    secList.forEach(function(item, i){
+      var el = item[0] === 'top' ? document.body : document.getElementById(item[0]);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.title = item[1];
+      b.setAttribute('aria-label', item[1]);
+      b.innerHTML = '<i></i>';
+      b.addEventListener('click', function(){
+        var y = item[0] === 'top' ? 0 :
+          el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 12;
+        window.scrollTo(0, y);
+      });
+      nav.appendChild(b);
+      dotEls.push(el);
+      dotBtns.push(b);
+    });
+    document.body.appendChild(nav);
+
+    var dotTick = false;
+    function updDots(){
+      var y = (window.pageYOffset || document.documentElement.scrollTop) + window.innerHeight * 0.34;
+      var idx = 0;
+      for (var i = 0; i < dotEls.length; i++){
+        if (dotEls[i] && dotEls[i].offsetTop <= y) idx = i;
+      }
+      for (var j = 0; j < dotBtns.length; j++){
+        dotBtns[j].classList.toggle('on', j === idx);
+      }
+    }
+    window.addEventListener('scroll', function(){
+      if (dotTick) return;
+      dotTick = true;
+      requestAnimationFrame(function(){ updDots(); dotTick = false; });
+    }, {passive:true});
+    window.addEventListener('resize', updDots);
+    updDots();
+  }
+
+  /* ---------- 把这一页带走 ---------- */
+  var poster = $('#poster'), posterImg = $('#posterImg'), makePoster = $('#makePoster');
+  var PAPER = '#F2EDE3', INK = '#322F29', SOFT = '#6A655B', FAINT = '#9E9789';
+  var SERIF = '"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif';
+  var SANS = '-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
+
+  function loadImg(src){
+    return new Promise(function(resolve){
+      var i = new Image();
+      i.onload = function(){ resolve(i); };
+      i.onerror = function(){ resolve(null); };
+      i.src = src;
+    });
+  }
+  function wrapLines(ctx, text, maxW, maxLines){
+    var lines = [], line = '', i;
+    for (i = 0; i < text.length; i++){
+      var ch = text.charAt(i);
+      if (ch === '\n'){
+        lines.push(line); line = '';
+        if (lines.length === maxLines) break;
+        continue;
+      }
+      if (ctx.measureText(line + ch).width > maxW && line){
+        lines.push(line); line = ch;
+        if (lines.length === maxLines) break;
+      } else {
+        line += ch;
+      }
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    if (lines.length === maxLines){
+      var joined = lines.join('').length;
+      if (joined < text.length){
+        var last = lines[maxLines - 1];
+        while (last.length > 1 && ctx.measureText(last + '…').width > maxW){
+          last = last.slice(0, -1);
+        }
+        lines[maxLines - 1] = last + '…';
+      }
+    }
+    return lines;
+  }
+  function noteText(){
+    var t = '';
+    try {
+      var raw = localStorage.getItem('before18.note.v1');
+      if (raw){ var o = JSON.parse(raw); if (o && o.text) t = o.text; }
+    } catch(e){}
+    if (!t){
+      var w = document.getElementById('noteWords');
+      var card = document.getElementById('noteCard');
+      if (w && card && card.classList.contains('saved')) t = w.textContent;
+    }
+    return t;
+  }
+  function closePoster(){
+    if (!poster) return;
+    poster.classList.remove('on');
+    poster.setAttribute('aria-hidden','true');
+    document.documentElement.style.overflow = '';
+  }
+  function buildPoster(){
+    var c = document.createElement('canvas');
+    c.width = 1080; c.height = 1920;
+    var g = c.getContext('2d');
+    g.fillStyle = PAPER; g.fillRect(0, 0, c.width, c.height);
+    g.strokeStyle = 'rgba(50,47,41,.16)'; g.lineWidth = 1;
+    g.strokeRect(40.5, 40.5, 999, 1839);
+
+    g.textAlign = 'center';
+    g.fillStyle = SOFT;
+    g.font = '300 19px ' + SANS;
+    g.fillText('B E F O R E   E I G H T E E N', 540, 118);
+
+    g.fillStyle = INK;
+    g.font = '400 86px ' + SERIF;
+    g.fillText('十八岁之前', 540, 218);
+
+    g.fillStyle = SOFT;
+    g.font = '300 27px ' + SANS;
+    g.fillText('初中，高中，和一个夏天。', 540, 276);
+
+    var groupIm = document.querySelector('.group img');
+    var groupSrc = groupIm ? (groupIm.currentSrc || groupIm.src) : 'assets/group_web.jpg';
+
+    Promise.all([loadImg('assets/school.jpg'), loadImg(groupSrc)]).then(function(res){
+      var school = res[0], group = res[1];
+      if (school){
+        g.drawImage(school, 60, 330, 960, 441);
+      }
+      g.fillStyle = INK;
+      g.font = '400 40px ' + SERIF;
+      g.fillText('我们三个都说是自己先动的手。', 540, 850);
+
+      if (group){
+        var gw = 960, gh = Math.round(group.height / group.width * gw);
+        g.drawImage(group, 60, 898, gw, gh);
+      }
+
+      var txt = noteText();
+      if (txt){
+        g.fillStyle = SOFT;
+        g.font = '300 31px ' + SERIF;
+        var lines = wrapLines(g, '「' + txt + '」', 880, 3);
+        for (var i = 0; i < lines.length; i++){
+          g.fillText(lines[i], 540, 1520 + i * 54);
+        }
+      }
+
+      g.fillStyle = FAINT;
+      g.font = '300 23px ' + SANS;
+      g.fillText('写给十八岁之前的我们', 540, 1760);
+      g.fillText('二〇二六年 · 冬', 540, 1804);
+
+      try {
+        posterImg.src = c.toDataURL('image/jpeg', 0.92);
+      } catch(e){
+        var tip = poster ? poster.querySelector('.tip') : null;
+        if (tip) tip.textContent = '这张图生成失败了，直接截屏也可以。';
+        posterImg.src = '';
+      }
+      poster.classList.add('on');
+      poster.setAttribute('aria-hidden','false');
+      document.documentElement.style.overflow = 'hidden';
+    });
+  }
+  if (makePoster) makePoster.addEventListener('click', buildPoster);
+  if (poster) poster.addEventListener('click', function(e){
+    if (e.target === poster || e.target.className === 'tip') closePoster();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closePoster();
   });
 })();
 </script>
