@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>十八岁之前</title>
+<meta name="description" content="初中，高中，和一个夏天。写给十八岁之前的我们。">
+<meta property="og:title" content="十八岁之前">
+<meta property="og:description" content="初中，高中，和一个夏天。">
+<meta property="og:image" content="assets/school.jpg">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<script>document.documentElement.className += ' js';</script>
+<style>
+  :root{
+    --paper:#F2EDE3;
+    --paper-2:#EAE3D5;
+    --ink:#322F29;
+    --ink-soft:#6A655B;
+    --ink-faint:#9E9789;
+    --line:rgba(50,47,41,.16);
+    --ochre:#B07B4F;
+    --mint:#8FB0A6;
+    --violet:#8B85A8;
+    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-weight:300;line-height:1.95;
+    overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.14;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='150' height='150' filter='url(%23n)' opacity='0.45'/></svg>");
+  }
+  img{display:block;max-width:100%;}
+  ::selection{background:var(--ochre);color:#fff;}
+  .wrap{width:100%;max-width:620px;margin:0 auto;padding:0 26px;}
+
+  /* 滚动进度 */
+  #prog{position:fixed;left:0;top:0;height:2px;width:0;z-index:999;
+    background:linear-gradient(90deg,var(--ochre),var(--mint));transition:width .08s linear;}
+
+  /* ============ 开场 ============ */
+  .hero{
+    position:relative;height:76vh;height:76svh;min-height:480px;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:flex-end;
+  }
+  .hero-img{
+    position:absolute;left:0;right:0;top:-8%;height:116%;
+    background:url("assets/school.jpg") center 42%/cover no-repeat;
+    will-change:transform;animation:heroIn 2.2s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes heroIn{from{transform:scale(1.06);opacity:0}to{transform:scale(1);opacity:1}}
+  .hero-veil{
+    position:absolute;inset:0;
+    background:linear-gradient(to top,var(--paper) 0%,rgba(242,237,227,.97) 16%,rgba(242,237,227,.8) 30%,rgba(242,237,227,.32) 46%,rgba(242,237,227,0) 64%);
+  }
+  .hero-inner{position:relative;z-index:2;width:100%;max-width:620px;margin:0 auto;padding:0 26px 46px;}
+  .kicker{font-size:10px;letter-spacing:.44em;color:var(--ink-soft);margin-bottom:14px;
+    text-shadow:0 1px 14px rgba(242,237,227,.9);
+    animation:fadeUp 1.1s .7s both;}
+  .hero h1{
+    font-family:var(--serif);font-weight:400;font-size:clamp(40px,12vw,62px);
+    line-height:1.1;letter-spacing:.09em;
+    text-shadow:0 2px 18px rgba(242,237,227,.98),0 0 40px rgba(242,237,227,.9),0 0 80px rgba(242,237,227,.7);
+    animation:fadeUp 1.3s .85s both;
+  }
+  .hero h1 em{font-style:normal;color:var(--ochre);}
+  .hero-sub{margin-top:16px;font-size:13.5px;color:var(--ink-soft);letter-spacing:.13em;
+    text-shadow:0 1px 16px rgba(242,237,227,.95);
+    animation:fadeUp 1.3s 1.05s both;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  .scroll-cue{
+    position:absolute;right:24px;bottom:18px;z-index:3;
+    display:flex;flex-direction:column;align-items:center;gap:7px;
+    font-size:9px;letter-spacing:.3em;color:var(--ink-faint);
+    writing-mode:vertical-rl;
+    animation:fadeUp 1.4s 1.5s both;
+  }
+  .scroll-cue i{width:1px;height:26px;background:linear-gradient(to bottom,var(--ink-faint),transparent);
+    animation:cue 2.4s ease-in-out infinite;}
+  @keyframes cue{0%,100%{opacity:.2;transform:scaleY(.5)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* ============ 序 ============ */
+  .intro{padding:70px 0 40px;}
+  .intro p{font-family:var(--serif);font-size:17px;line-height:2.1;letter-spacing:.045em;}
+  .intro p + p{margin-top:18px;}
+  .intro .dim{font-family:var(--sans);font-size:12.5px;color:var(--ink-faint);letter-spacing:.2em;margin-top:30px;}
+
+  /* ============ 章节通用 ============ */
+  .chapter{padding:34px 0 8px;}
+  .ch-label{
+    display:flex;align-items:center;gap:12px;margin-bottom:14px;
+    font-size:10px;letter-spacing:.34em;color:var(--ochre);
+  }
+  .ch-label::after{content:"";flex:1;height:1px;background:var(--line);}
+  .ch-title{
+    font-family:var(--serif);font-weight:400;font-size:clamp(26px,7.4vw,32px);
+    line-height:1.34;letter-spacing:.09em;margin-bottom:26px;
+  }
+  .ch-body{font-size:15px;line-height:2.1;color:var(--ink-soft);letter-spacing:.035em;}
+  .ch-body p + p{margin-top:15px;}
+  .ch-body .ink{color:var(--ink);}
+
+  /* 逐句浮现 */
+  html.js .ch-body p span{display:inline;opacity:0;transform:translateY(7px);
+    transition:opacity .85s ease,transform .85s ease;transition-delay:calc(var(--i,0) * .12s);}
+  html.js .ch-body p.in span{opacity:1;transform:none;}
+
+  /* ============ 群像 ============ */
+  .cast{
+    display:flex;align-items:flex-end;justify-content:center;
+    margin:34px -26px 8px;gap:0;position:relative;
+  }
+  .cast figure{position:relative;flex:0 0 auto;margin:0 -6px;}
+  .cast img{
+    height:clamp(180px,52vw,240px);width:auto;
+    filter:drop-shadow(0 10px 14px rgba(50,47,41,.13));
+    transform:translateY(14px);opacity:0;
+    transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease;
+  }
+  .cast.in img{transform:none;opacity:1;}
+  .cast.in figure:nth-child(2) img{transition-delay:.12s;}
+  .cast.in figure:nth-child(3) img{transition-delay:.24s;}
+  .cast .faded img{opacity:0;filter:drop-shadow(0 10px 14px rgba(50,47,41,.1)) saturate(.35) brightness(1.05);
+    -webkit-mask-image:linear-gradient(to bottom,#000 62%,rgba(0,0,0,.35) 100%);
+    mask-image:linear-gradient(to bottom,#000 62%,rgba(0,0,0,.35) 100%);}
+  .cast.in .faded img{opacity:.62;}
+  .cast figcaption{
+    position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);
+    font-size:10px;letter-spacing:.18em;color:var(--ink-faint);white-space:nowrap;
+  }
+
+  /* 关键句 */
+  .keyline{
+    margin:44px 0 8px;padding:22px 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    font-family:var(--serif);font-size:clamp(17px,5vw,21px);
+    line-height:1.9;letter-spacing:.07em;text-align:center;color:var(--ink);
+  }
+  .keyline small{display:block;margin-top:10px;font-family:var(--sans);font-size:11px;
+    letter-spacing:.22em;color:var(--ink-faint);}
+
+  /* 单人段 */
+  .solo{display:flex;align-items:flex-end;gap:18px;margin:30px 0 6px;}
+  .solo img{height:clamp(150px,42vw,200px);width:auto;
+    filter:drop-shadow(0 8px 12px rgba(50,47,41,.12));flex:0 0 auto;}
+  .solo .txt{font-size:14px;line-height:1.95;color:var(--ink-soft);letter-spacing:.03em;}
+  .solo .txt b{display:block;font-family:var(--serif);font-weight:400;font-size:15px;
+    color:var(--ink);letter-spacing:.1em;margin-bottom:8px;}
+  .solo.r{flex-direction:row-reverse;}
+
+  /* ============ 记忆点 ============ */
+  .memo{margin:26px 0 0;}
+  .memo-btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:none;border:0;cursor:pointer;padding:0;
+    font-family:var(--sans);font-size:12.5px;letter-spacing:.18em;color:var(--ochre);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .memo-btn .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--ochre);
+    box-shadow:0 0 0 0 rgba(176,123,79,.5);
+    animation:beat 2.6s ease-in-out infinite;
+  }
+  @keyframes beat{0%,100%{box-shadow:0 0 0 0 rgba(176,123,79,.45)}50%{box-shadow:0 0 0 7px rgba(176,123,79,0)}}
+  .memo-panel{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.3,.8,.3,1);}
+  .memo-panel p{
+    margin-top:14px;padding-left:16px;border-left:1px solid var(--line);
+    font-family:var(--serif);font-size:14.5px;line-height:2;color:var(--ink-soft);letter-spacing:.05em;
+  }
+  .memo.open .memo-panel{max-height:340px;}
+
+  /* ============ 分隔 ============ */
+  .rule{width:100%;height:1px;background:var(--line);margin:52px 0;position:relative;}
+  .rule::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;
+    margin:-2.5px 0 0 -2.5px;border:1px solid var(--ink-faint);
+    transform:rotate(45deg);background:var(--paper);}
+
+  /* ============ 合影 ============ */
+  .group{margin:8px 0 0;}
+  .group img{
+    width:100%;filter:saturate(.92);
+    box-shadow:0 18px 40px -18px rgba(50,47,41,.35);
+  }
+  .group-cap{
+    margin-top:34px;text-align:center;
+    font-family:var(--serif);font-size:clamp(18px,5.4vw,23px);
+    line-height:1.9;letter-spacing:.09em;color:var(--ink);
+  }
+  .group-cap small{display:block;margin-top:14px;font-family:var(--sans);
+    font-size:11.5px;letter-spacing:.24em;color:var(--ink-faint);}
+
+  /* ============ 星空 ============ */
+  .stars-sec{margin-top:64px;position:relative;}
+  .stars-head{position:relative;z-index:2;margin-bottom:26px;}
+  .starmap{position:relative;overflow:hidden;margin-top:36px;}
+  .starmap > img{width:100%;display:block;}
+  .star{
+    position:absolute;transform:translate(-50%,-50%);
+    width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .star::before{
+    content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;
+    border-radius:50%;background:#fff;
+    box-shadow:0 0 6px 2px rgba(255,255,255,.75),0 0 18px 6px rgba(200,190,255,.35);
+    animation:tw 3.4s ease-in-out infinite;
+  }
+  .star::after{
+    content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;
+    margin:-15px 0 0 -15px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.35);
+    animation:ping 3.4s ease-in-out infinite;
+  }
+  @keyframes tw{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+  @keyframes ping{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:.7;transform:scale(1)}}
+  .starmap .hint{
+    position:absolute;left:50%;bottom:16px;transform:translateX(-50%);
+    font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.55);white-space:nowrap;
+  }
+  .starmap .veil{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,var(--paper) 0%,rgba(242,237,227,.88) 5%,rgba(242,237,227,.45) 12%,rgba(242,237,227,0) 22%,rgba(242,237,227,0) 88%,rgba(242,237,227,.6) 96%,var(--paper) 100%);}
+
+  /* 抽屉 */
+  .drawer{
+    position:fixed;left:0;right:0;bottom:0;z-index:900;
+    transform:translateY(105%);transition:transform .5s cubic-bezier(.3,.9,.3,1);
+    padding:0 14px calc(14px + env(safe-area-inset-bottom));
+    pointer-events:none;
+  }
+  .drawer.on{transform:none;pointer-events:auto;}
+  .drawer-bg{position:fixed;inset:0;background:rgba(24,22,30,.5);opacity:0;
+    transition:opacity .4s;pointer-events:none;z-index:-1;}
+  .drawer.on .drawer-bg{opacity:1;pointer-events:auto;}
+  .drawer-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:3px;
+    padding:24px 22px 18px;max-width:560px;margin:0 auto;
+    box-shadow:0 -10px 40px rgba(0,0,0,.22);
+  }
+  .drawer-card .no{font-size:9.5px;letter-spacing:.34em;color:var(--ochre);display:block;margin-bottom:12px;}
+  .drawer-card p{font-family:var(--serif);font-size:15.5px;line-height:2;letter-spacing:.05em;min-height:3em;}
+  .drawer-card button{
+    margin-top:18px;background:none;border:0;padding:0;cursor:pointer;
+    font-size:11px;letter-spacing:.26em;color:var(--ink-faint);
+  }
+
+  /* ============ 留言 ============ */
+  .note-sec{padding:70px 0 10px;}
+  .note-card{
+    position:relative;border:1px solid var(--line);background:rgba(255,255,255,.35);
+    padding:30px 24px 26px;
+  }
+  .note-card::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:5px;
+    background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 7px);
+    opacity:.5;
+  }
+  .note-card h2{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:.1em;margin-bottom:8px;}
+  .note-card .sub{font-size:12px;color:var(--ink-faint);letter-spacing:.12em;line-height:1.9;margin-bottom:20px;}
+  #noteInput{
+    width:100%;min-height:108px;resize:none;border:0;border-bottom:1px solid var(--line);
+    background:none;outline:none;color:var(--ink);
+    font-family:var(--serif);font-size:16px;line-height:2;letter-spacing:.06em;
+    padding:4px 0 10px;
+  }
+  #noteInput::placeholder{color:#BEB7A8;}
+  .note-act{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:14px;}
+  #noteSave{
+    background:none;border:1px solid var(--ink);color:var(--ink);
+    font-size:11.5px;letter-spacing:.24em;padding:11px 20px;cursor:pointer;
+    transition:background .3s,color .3s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #noteSave:active{background:var(--ink);color:var(--paper);}
+  .note-act .cnt{font-size:10px;letter-spacing:.2em;color:var(--ink-faint);}
+  .note-saved{display:none;}
+  .note-card.saved #noteInput{display:none;}
+  .note-card.saved .note-saved{display:block;}
+  .note-card.saved .note-act{display:none;}
+  .note-saved .words{
+    font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.07em;
+    color:var(--ink);padding:6px 0 18px;white-space:pre-wrap;word-break:break-word;
+  }
+  .note-saved .meta{font-size:10.5px;letter-spacing:.22em;color:var(--ink-faint);}
+  .note-saved .rewrite{
+    background:none;border:0;padding:0;margin-top:16px;cursor:pointer;
+    font-size:11px;letter-spacing:.22em;color:var(--ochre);
+  }
+
+  /* ============ 尾 ============ */
+  .finale{padding:64px 0 0;text-align:center;}
+  .finale .q{font-family:var(--serif);font-size:18px;line-height:2.15;letter-spacing:.1em;}
+  .finale .sign{margin-top:34px;font-size:11px;letter-spacing:.3em;color:var(--ink-faint);line-height:2.2;}
+  footer{padding:52px 0 46px;text-align:center;}
+  footer .l{width:1px;height:26px;background:var(--line);margin:0 auto 24px;}
+  footer p{font-size:10.5px;letter-spacing:.22em;color:var(--ink-faint);line-height:2.2;}
+
+  /* ============ 通用浮现 ============ */
+  .reveal{opacity:1;transform:none;}
+  html.js .reveal{opacity:0;transform:translateY(24px);
+    transition:opacity 1.05s cubic-bezier(.2,.7,.2,1),transform 1.05s cubic-bezier(.2,.7,.2,1);}
+  html.js .reveal.in{opacity:1;transform:none;}
+
+  /* 桌面：把页面收成一册书 */
+  @media (min-width:760px){
+    html{background:#E3DCCB;}
+    body{max-width:620px;margin:0 auto;
+      box-shadow:0 0 0 1px rgba(50,47,41,.07),0 34px 90px -20px rgba(50,47,41,.30);}
+    body::after{opacity:.1;}
+    #prog{left:50%;transform:translateX(-50%);max-width:620px;}
+    .hero{height:78vh;min-height:600px;}
+    .drawer{padding-left:0;padding-right:0;}
+  }
+
+  @media (max-width:400px){
+    .wrap,.hero-inner{padding-left:22px;padding-right:22px;}
+    .cast{margin-left:-22px;margin-right:-22px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    html.js .reveal,html.js .ch-body p span{opacity:1!important;transform:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- ================= 开场 ================= -->
+<header class="hero">
+  <div class="hero-img" id="heroImg"></div>
+  <div class="hero-veil"></div>
+  <div class="hero-inner">
+    <div class="kicker">BEFORE EIGHTEEN</div>
+    <h1>初中<em>时期</em></h1>
+    <p class="hero-sub">那几年我们什么都不懂，但什么都敢</p>
+  </div>
+  <div class="scroll-cue"><span>往下</span><i></i></div></header>
+
+<!-- ================= 序 ================= -->
+<section class="intro">
+  <div class="wrap">
+    <p class="reveal">我一直想给十八岁之前留点什么。</p>
+    <p class="reveal">不是流水账，也不是纪念册。是几个人，几件事，几个说不清楚的下午。</p>
+    <p class="reveal">它们散在记忆里很久了。我想把它们重新摆到一起。</p>
+    <p class="dim reveal">建议戴上耳机，慢慢往下滑。</p>
+  </div>
+</section>
+
+<!-- ================= 一 · 宿舍 ================= -->
+<section class="chapter">
+  <div class="wrap">
+    <div class="ch-label reveal">01 &nbsp;初中 · 宿舍</div>
+    <h2 class="ch-title reveal">熄灯以后</h2>
+
+    <div class="ch-body reveal">
+      <p>宿舍十点半熄灯。灯一灭，一天才算真正开始。</p>
+      <p>有人讲鬼故事，讲到自己先不敢下床。有人拆一包辣条，一圈传下来只剩个空袋子。</p>
+      <p class="ink">也有一晚，出了事。</p>
+    </div>
+
+    <div class="cast reveal" id="cast1">
+      <figure>
+        <img src="assets/p6_cut.webp" alt="" loading="lazy">
+        <figcaption>我</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/p5_cut.webp" alt="" loading="lazy">
+        <figcaption>他</figcaption>
+      </figure>
+      <figure class="faded">
+        <img src="assets/p8_cut.webp" alt="" loading="lazy">
+        <figcaption>还有他</figcaption>
+      </figure>
+    </div>
+
+    <div class="ch-body reveal" style="margin-top:44px;">
+      <p>我们三个把这件事扛了下来。</p>
+      <p>不是商量好的。是三个人同时开口，抢着说同一句话。</p>
+    </div>
+
+    <div class="keyline reveal">
+      我们三个都说是自己先动的手。
+      <small>那天，办公室门口的灯很白</small>
+    </div>
+
+    <div class="memo reveal">
+      <button class="memo-btn" aria-expanded="false">
+        <span class="dot"></span>老师问了三遍
+      </button>
+      <div class="memo-panel">
+        <p>第一遍，没人说话。第二遍，三个人同时开口。第三遍，老师不问了，只是看了我们很久。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule reveal"></div></div>
+
+<!-- ================= 一 · 那个记不清的人 ================= -->
+<section class="chapter">
+  <div class="wrap">
+    <div class="ch-body reveal">
+      <p>右边那个，是我后来弄丢的人。</p>
+      <p>我甚至想不起他的脸。只记得他站得离我们很近，说话很轻，笑起来肩膀会抖。</p>
+      <p>后来分了班，后来毕了业，后来换了手机。他就像被人从名单上轻轻划掉了。</p>
+    </div>
+
+    <div class="solo reveal">
+      <img src="assets/p8_cut.webp" alt="" loading="lazy">
+      <div class="txt">
+        <b>他</b>
+        我试着回忆过很多次。<br>
+        想起来的都是些没用的细节：<br>
+        他的鞋带总是松的，<br>
+        他写字很用力，笔会透到背面。
+      </div>
+    </div>
+
+    <div class="ch-body reveal" style="margin-top:26px;">
+      <p class="ink">这一页里，我把他放回我们中间。这样至少，他还站着。</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule reveal"></div></div>
+
+<!-- ================= 二 · 教室 ================= -->
+<section class="chapter">
+  <div class="wrap">
+    <div class="ch-label reveal">02 &nbsp;高中 · 教室</div>
+    <h2 class="ch-title reveal">上午第三节课</h2>
+
+    <div class="ch-body reveal">
+      <p>我趴在桌上睡着了。</p>
+      <p>太阳从右边照进来，课本摊在那一页，一个字没看。前排有人在传纸条，后排有人打呼。</p>
+      <p>同桌先醒，用笔帽敲我的胳膊。</p>
+      <p>我还没坐直，他已经站在门口了，朝我们俩扬了扬下巴。</p>
+    </div>
+
+    <div class="cast reveal" style="margin-top:34px;">
+      <figure>
+        <img src="assets/p2_cut.webp" alt="" loading="lazy">
+        <figcaption>我</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/p1_cut.webp" alt="" loading="lazy">
+        <figcaption>同桌</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/p3_cut.webp" alt="" loading="lazy">
+        <figcaption>门口那个</figcaption>
+      </figure>
+    </div>
+
+    <div class="ch-body reveal" style="margin-top:44px;">
+      <p>厕所。</p>
+      <p>那是个不用说第二个字的词。</p>
+      <p class="ink">我们跟着他出去，走廊里全是下课的人。</p>
+    </div>
+
+    <div class="memo reveal">
+      <button class="memo-btn" aria-expanded="false">
+        <span class="dot"></span>走廊很长
+      </button>
+      <div class="memo-panel">
+        <p>下课十分钟，走过去，抽完，再走回来，刚好打铃。时间算得比数学题准。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule reveal"></div></div>
+
+<!-- ================= 三 · 夏天 ================= -->
+<section class="chapter">
+  <div class="wrap">
+    <div class="ch-label reveal">03 &nbsp;高考之后</div>
+    <h2 class="ch-title reveal">那个夏天</h2>
+
+    <div class="ch-body reveal">
+      <p>考完最后一科，天特别亮。</p>
+      <p>成绩出来，志愿填完，日子突然没有下一节课了。</p>
+      <p>三个人去唱歌。包厢小，话筒只有一个，谁唱谁拿。</p>
+      <p class="ink">唱到后半段，没人管跑不跑调了。</p>
+    </div>
+
+    <div class="cast reveal" style="margin-top:34px;">
+      <figure>
+        <img src="assets/p5_cut.webp" alt="" loading="lazy">
+        <figcaption>他</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/p4_cut.webp" alt="" loading="lazy">
+        <figcaption>他</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/p6_cut.webp" alt="" loading="lazy">
+        <figcaption>他</figcaption>
+      </figure>
+    </div>
+
+    <div class="ch-body reveal" style="margin-top:44px;">
+      <p>散场的时候，外面还很热。路灯下面有卖西瓜的，我们一人买了一块，蹲在马路牙子上吃完才回家。</p>
+    </div>
+
+    <div class="memo reveal">
+      <button class="memo-btn" aria-expanded="false">
+        <span class="dot"></span>最后一首歌
+      </button>
+      <div class="memo-panel">
+        <p>唱完谁也没说要走。就那样坐着，听伴奏一遍一遍循环。屏幕上的字都背下来了。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule reveal"></div></div>
+
+<!-- ================= 四 · 合影 ================= -->
+<section class="chapter">
+  <div class="wrap">
+    <div class="ch-label reveal">04 &nbsp;后来</div>
+    <h2 class="ch-title reveal">我们</h2>
+
+    <div class="group reveal">
+      <img src="assets/group_web.jpg" alt="五个人的合影" loading="lazy">
+    </div>
+
+    <div class="group-cap reveal">
+      我们三个都说是自己先动的手。
+      <small>照片里少了那个我记不清脸的人</small>
+    </div>
+
+    <div class="ch-body reveal" style="margin-top:36px;">
+      <p>初中，高中，一个夏天。</p>
+      <p>都在这一张里了。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 星空 ================= -->
+<section class="stars-sec">
+  <div class="wrap">
+    <div class="ch-label reveal stars-head">05 &nbsp;散场之后</div>
+    <div class="ch-body reveal" style="margin-bottom:30px;">
+      <p>后来我们都散了。散得没有什么仪式感，就是某天起，谁也没再找谁。</p>
+      <p class="ink">但有些晚上，我还是会想起那几年。</p>
+    </div>
+  </div>
+
+  <div class="starmap reveal">
+    <img src="assets/night_v.jpg" alt="星空" loading="lazy">
+    <div class="veil"></div>
+    <button class="star" style="left:14%;top:46%" data-i="0" aria-label="一颗星"></button>
+    <button class="star" style="left:41%;top:26%" data-i="1" aria-label="一颗星"></button>
+    <button class="star" style="left:63%;top:16%" data-i="2" aria-label="一颗星"></button>
+    <button class="star" style="left:84%;top:40%" data-i="3" aria-label="一颗星"></button>
+    <button class="star" style="left:27%;top:62%" data-i="4" aria-label="一颗星"></button>
+    <button class="star" style="left:55%;top:55%" data-i="5" aria-label="一颗星"></button>
+    <span class="hint">点一颗星</span>
+  </div>
+
+  <div class="wrap">
+    <div class="ch-body reveal" style="margin-top:34px;">
+      <p>有些事不值得写在上面，但也不该就这么没了。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 抽屉 -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-bg" data-close></div>
+  <div class="drawer-card">
+    <span class="no" id="drawerNo">一颗星</span>
+    <p id="drawerText"></p>
+    <button data-close>收起来</button>
+  </div>
+</div>
+
+<!-- ================= 留言 ================= -->
+<section class="note-sec">
+  <div class="wrap">
+    <div class="note-card reveal" id="noteCard">
+      <h2>这一页是空的</h2>
+      <p class="sub">如果你也想起了谁，写在这儿。<br>这些字只存在你自己的手机里，别人看不见。</p>
+      <textarea id="noteInput" maxlength="140" placeholder="写一句话……"></textarea>
+      <div class="note-act">
+        <button id="noteSave">收好这句话</button>
+        <span class="cnt"><span id="noteCnt">0</span> / 140</span>
+      </div>
+      <div class="note-saved">
+        <div class="words" id="noteWords"></div>
+        <div class="meta">收好了 · <span id="noteDate"></span></div>
+        <button class="rewrite" id="noteRewrite">重新写一句</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 尾 ================= -->
+<section class="finale">
+  <div class="wrap">
+    <p class="q reveal">后来我走了很远，<br>远到回望的时候，<br>他们还站在那几年里，<br>替我记着我原来的样子。</p>
+    <div class="sign reveal">
+      十八岁之前<br>
+      二〇二六年 · 冬
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="l"></div>
+  <p>写给十八岁之前的我们<br>本页面由天禧 AI 协助制作</p>
+</footer>
+
+<script>
+(function(){
+  var html = document.documentElement;
+  var hasIO = 'IntersectionObserver' in window;
+
+  /* ---------- 滚动进度 ---------- */
+  var prog = document.getElementById('prog');
+  function updProg(){
+    var h = html, max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    prog.style.width = (p*100).toFixed(2) + '%';
+  }
+
+  /* ---------- 逐句拆span ---------- */
+  document.querySelectorAll('.ch-body p').forEach(function(p){
+    if (p.dataset.split) return;
+    p.dataset.split = '1';
+    var t = p.textContent.trim();
+    if (!t) return;
+    var parts = t.match(/[^。！？；]+[。！？；]?/g) || [t];
+    p.innerHTML = parts.map(function(s,i){
+      var esc = s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return '<span style="--i:'+i+'">'+esc+'</span>';
+    }).join('');
+  });
+
+  /* ---------- 进入视口 ---------- */
+  var targets = document.querySelectorAll('.reveal, .cast, .ch-body p');
+  if (hasIO){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -10% 0px', threshold:.05});
+    targets.forEach(function(t){ io.observe(t); });
+  } else {
+    targets.forEach(function(t){ t.classList.add('in'); });
+  }
+
+  /* ---------- 视差 ---------- */
+  var heroImg = document.getElementById('heroImg');
+  var castImgs = [].slice.call(document.querySelectorAll('.cast img'));
+  var ticking = false;
+  function onScroll(){
+    updProg();
+    if (!ticking){
+      ticking = true;
+      requestAnimationFrame(function(){
+        var y = window.pageYOffset || document.documentElement.scrollTop;
+        if (heroImg && y < window.innerHeight * 1.2){
+          heroImg.style.transform = 'translate3d(0,' + (y*0.22).toFixed(1) + 'px,0)';
+        }
+        ticking = false;
+      });
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', updProg);
+  updProg();
+
+  /* ---------- 记忆点 ---------- */
+  document.querySelectorAll('.memo').forEach(function(m){
+    var btn = m.querySelector('.memo-btn');
+    var panel = m.querySelector('.memo-panel');
+    btn.addEventListener('click', function(){
+      var open = m.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* ---------- 星星 ---------- */
+  var starText = [
+    '宿舍熄灯以后，他讲鬼故事，讲到自己先不敢下床，最后是我们三个陪他去的厕所。',
+    '早读背单词，桌洞里藏着一包辣条。传了一圈，回到我手上的时候只剩个空袋子。',
+    '高三的雨下在晚自习的窗户上。那天谁也没心思做题，就听雨。',
+    '有个人有句口头禅。现在我们还在用，但已经想不起是谁先说的了。',
+    '毕业那天谁先哭的？我记得是我。他们说是他。到现在也没吵清楚。',
+    '还有一个人，我连脸都想不起来了。但我知道，他站在我们中间。'
+  ];
+  var drawer = document.getElementById('drawer');
+  var drawerText = document.getElementById('drawerText');
+  var drawerNo = document.getElementById('drawerNo');
+  var starMap = document.querySelector('.starmap');
+  var lastStar = null;
+
+  document.querySelectorAll('.star').forEach(function(s){
+    s.addEventListener('click', function(){
+      var i = +s.dataset.i;
+      drawerText.textContent = starText[i] || '';
+      drawerNo.textContent = '第 ' + (i+1) + ' 颗';
+      drawer.classList.add('on');
+      drawer.setAttribute('aria-hidden','false');
+      if (lastStar) lastStar.style.animation = '';
+      lastStar = s;
+    });
+  });
+  function closeDrawer(){
+    drawer.classList.remove('on');
+    drawer.setAttribute('aria-hidden','true');
+    if (lastStar) lastStar.style.animation = '';
+  }
+  drawer.querySelectorAll('[data-close]').forEach(function(el){
+    el.addEventListener('click', closeDrawer);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeDrawer();
+  });
+
+  /* ---------- 留言 ---------- */
+  var KEY = 'before18.note.v1';
+  var card = document.getElementById('noteCard');
+  var input = document.getElementById('noteInput');
+  var cnt = document.getElementById('noteCnt');
+  var words = document.getElementById('noteWords');
+  var dateEl = document.getElementById('noteDate');
+  var saveBtn = document.getElementById('noteSave');
+  var rewrite = document.getElementById('noteRewrite');
+
+  function fmtNow(){
+    var d = new Date();
+    return d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0');
+  }
+  function applySaved(text, date){
+    words.textContent = text;
+    dateEl.textContent = date || fmtNow();
+    card.classList.add('saved');
+  }
+  try {
+    var old = localStorage.getItem(KEY);
+    if (old){
+      var o = JSON.parse(old);
+      if (o && o.text) applySaved(o.text, o.date);
+    }
+  } catch(e){}
+
+  input.addEventListener('input', function(){
+    cnt.textContent = input.value.length;
+  });
+  saveBtn.addEventListener('click', function(){
+    var v = input.value.trim();
+    if (!v){ input.focus(); return; }
+    var d = fmtNow();
+    applySaved(v, d);
+    try { localStorage.setItem(KEY, JSON.stringify({text:v, date:d})); } catch(e){}
+  });
+  rewrite.addEventListener('click', function(){
+    card.classList.remove('saved');
+    input.value = words.textContent;
+    cnt.textContent = input.value.length;
+    try { localStorage.removeItem(KEY); } catch(e){}
+    setTimeout(function(){ input.focus(); }, 120);
+  });
+
+  /* ---------- 避免图片拖拽 ---------- */
+  document.querySelectorAll('img').forEach(function(im){
+    im.addEventListener('dragstart', function(e){ e.preventDefault(); });
+  });
+})();
+</script>
+</body>
+</html>
